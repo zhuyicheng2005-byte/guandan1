@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>掼蛋实力排行</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Guandan Rating</p>
+        <h1>掼蛋 6 人实力排行</h1>
+        <p class="hero-copy">按胜负、分差比例与对手强弱修正，尽量公平地反映随机组队下的个人长期实力。</p>
+      </div>
+      <div class="hero-meta">
+        <div class="hero-stat">
+          <span class="hero-stat-label">主榜</span>
+          <strong>实力分</strong>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-label">辅助</span>
+          <strong>可信度</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel panel-large" aria-labelledby="leaderboard-title">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Leaderboard</p>
+            <h2 id="leaderboard-title">当前排行榜</h2>
+          </div>
+        </div>
+        <div id="leaderboard"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="entry-title">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Match Entry</p>
+            <h2 id="entry-title">录入对局</h2>
+          </div>
+        </div>
+
+        <form id="match-form" class="match-form">
+          <label>
+            <span>对局时间</span>
+            <input type="datetime-local" id="played-at" required>
+          </label>
+
+          <fieldset>
+            <legend>Team A</legend>
+            <div class="team-grid">
+              <select id="team-a-1" required></select>
+              <select id="team-a-2" required></select>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Team B</legend>
+            <div class="team-grid">
+              <select id="team-b-1" required></select>
+              <select id="team-b-2" required></select>
+            </div>
+          </fieldset>
+
+          <label>
+            <span>获胜队伍</span>
+            <select id="winner" required>
+              <option value="A">Team A</option>
+              <option value="B">Team B</option>
+            </select>
+          </label>
+
+          <label>
+            <span>分差比例（0 - 1）</span>
+            <input type="number" id="margin-ratio" min="0" max="1" step="0.05" value="0.3" required>
+          </label>
+
+          <button type="submit" class="primary-button">保存对局</button>
+          <p id="form-error" class="form-error" role="alert"></p>
+        </form>
+      </section>
+
+      <section class="panel panel-wide" aria-labelledby="history-title">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Match History</p>
+            <h2 id="history-title">历史记录</h2>
+          </div>
+        </div>
+        <div id="history"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="player-title">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Player Detail</p>
+            <h2 id="player-title">选手详情</h2>
+          </div>
+        </div>
+        <div id="player-detail" class="player-detail empty-state">点击排行榜中的选手查看详情。</div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
